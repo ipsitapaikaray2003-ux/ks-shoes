@@ -13,8 +13,8 @@ const steps = [
     id: 2,
     title: "Material Science",
     subtitle: "PHASE 02",
-    desc: "We source only the finest full-grain leathers, premium suedes, and advanced synthetics. Our hybrid approach pairs artisan hand-cutting with high-tech automated precision cutting for exact pattern matching.",
-    img: "/assets/images/mfg_sneaker_materials_1790248343288.jpg"
+    desc: "We work exclusively with engineered Synthetic Materials — high-tensile breathable meshes, technical knits, and precision microfiber textiles. Our automated cutting process pairs precision pattern grading with high-tech CNC cutting for exact upper matching.",
+    img: "/assets/images/synthetic_material_cutting.jpg"
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ const steps = [
     id: 5,
     title: "Finishing & Packaging",
     subtitle: "PHASE 05",
-    desc: "Every single pair undergoes a rigorous multi-point quality control inspection. Finally, they are securely boxed in your custom-branded luxury packaging, ready for global retail.",
+    desc: "Every single pair undergoes a rigorous multi-point quality control inspection. Finally, they are securely boxed in your custom-branded luxury packaging, ready for retail dispatch.",
     img: "/assets/images/mfg_sneaker_packaging_ks_1790248098311.jpg"
   }
 ];

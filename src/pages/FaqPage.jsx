@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function FaqPage() {
@@ -29,7 +29,7 @@ export default function FaqPage() {
     {
       cat: 'sampling',
       q: 'How long does the prototype and sample development process take?',
-      a: 'Once your tech pack and leather/material selections are finalized, our dedicated sample studio hand-crafts and dispatches your physical prototype within 5 to 7 working days. You can test comfort on feet, examine material drape and finishing, and request adjustments before full production.'
+      a: 'Once your tech pack and synthetic material selections are finalized, our dedicated sample studio crafts and dispatches your physical prototype within 5 to 7 working days. You can test comfort on feet, examine material drape and finishing, and request adjustments before full production.'
     },
     {
       cat: 'sampling',
@@ -44,7 +44,7 @@ export default function FaqPage() {
     {
       cat: 'production',
       q: 'What upper and sole materials are available?',
-      a: 'We source certified full-grain European and Indian calfskin, burnished crust leather, hydrophobic suede, breathable flyknits, recycled textiles, and premium microfibers. For outsoles, we offer TPR, rubber, EVA phylon, lightweight polyurethane (PU), and traditional leather soles with Goodyear welting.'
+      a: 'We specialize in engineered synthetic materials — breathable flyknits, high-tensile technical meshes, recycled textiles, and durable microfibers. For outsoles, we offer TPR, rubber, EVA phylon, and lightweight polyurethane (PU).'
     },
     {
       cat: 'packaging',
@@ -54,7 +54,7 @@ export default function FaqPage() {
     {
       cat: 'packaging',
       q: 'Can we customize the inside of the box with personal cards or accessories?',
-      a: 'Yes. We frequently assemble corporate gifting sets and VIP boxes with custom debossed leather greeting cards, cedar shoe trees, horsehair brushes, and extra shoelaces inside branded compartments.'
+      a: 'Yes. We frequently assemble corporate gifting sets and VIP boxes with custom branded greeting cards, shoe care accessories, and extra shoelaces inside branded compartments.'
     },
     {
       cat: 'shipping',
@@ -184,7 +184,7 @@ export default function FaqPage() {
             <span className="tag" style={{ marginBottom: '12px', display: 'inline-block' }}>24/7 Factory Help Desk</span>
             <h3 style={{ fontSize: '1.8rem', marginBottom: '12px' }}>Have a Specific Technical Question?</h3>
             <p style={{ color: '#555555', maxWidth: '580px', margin: '0 auto 28px' }}>
-              Speak directly with our Agra production engineering team for instant advice on lasts, upper leathers, MOQ splits, and tooling.
+              Speak directly with our Agra production engineering team for instant advice on lasts, synthetic upper materials, MOQ splits, and tooling.
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/contact" className="btn btn-primary btn-sm">

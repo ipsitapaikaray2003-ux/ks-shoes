@@ -47,7 +47,7 @@ export default function HomeInfrastructure() {
               Based in India, KS Shoes combines advanced automated production infrastructure with decades of artisanal expertise. From state-of-the-art Italian machinery to final SATRA-compliant quality inspection, we guarantee perfection in every pair.
             </p>
             <p style={{ fontSize: '1.1rem', color: '#555555', lineHeight: 1.8 }}>
-              Whether you need rapid ODM prototyping or full private label bulk manufacturing, our 65,000 sq.ft facility scales dynamically to support D2C brands, startups, and international retailers without compromising on craftsmanship.
+              Whether you need rapid ODM prototyping or full private label bulk manufacturing, our 1,500 sq. ft. facility scales dynamically to support D2C brands, startups, and retailers without compromising on craftsmanship.
             </p>
           </motion.div>
 

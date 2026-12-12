@@ -29,11 +29,11 @@ export default function ProjectsPage() {
       categoryName: 'Luxury Court Sneaker',
       client: 'Aurelius Atelier (Milan, Italy)',
       image: '/assets/images/product_12.png',
-      requirement: 'A bespoke luxury court sneaker crafted from full-grain Italian calfskin with 360° sidewall stitched rubber soles, embossed brand monogram, and custom rigid box presentation.',
-      solution: 'Sourced LWG Gold calfskin from certified tanneries, precision CNC clicking for flawless edge contours, and implemented our proprietary hand-burnishing process for rich patina depth.',
-      result: 'Consistently delivers 2,500 pairs per quarterly release across 14 high-end European retail stockists, meeting European REACH chemical standards.',
+      requirement: 'A bespoke court sneaker crafted from high-grade engineered synthetic materials with 360° sidewall stitched rubber soles, embossed brand monogram, and custom rigid box presentation.',
+      solution: 'Utilized durable synthetic microfiber uppers, precision CNC cutting for flawless edge contours, and high-frequency logo embossing for clean surface detailing.',
+      result: 'Consistently delivers 2,500 pairs per quarterly release across 14 retail stockists, meeting European REACH chemical standards.',
       stats: [
-        { label: 'Material Grade', val: 'LWG Gold' },
+        { label: 'Material Grade', val: 'Synthetic Pro' },
         { label: 'Retail Stockists', val: '14 Stores' },
         { label: 'Quarterly Run', val: '2,500 Pairs' }
       ]
@@ -62,7 +62,7 @@ export default function ProjectsPage() {
       client: 'District Collective (Tokyo & Melbourne)',
       image: '/assets/images/product_14.png',
       requirement: 'Streetwear skater sneaker demanding heavy-duty abrasion resistance, high-top padded ankle support, and customized colorways with vulcanized gum rubber sole durability.',
-      solution: 'Developed double-stitched velvet matte suede with high-abrasion canvas panels and 360° sidewall vulcanized rubber foxing tape tested to withstand skate grip friction.',
+      solution: 'Developed double-stitched high-abrasion synthetic panels with reinforced breathable canvas overlays and 360° sidewall vulcanized rubber foxing tape tested to withstand skate grip friction.',
       result: 'Sold out 3,000 pairs within 48 hours of drop. Currently in 4th production run with expanded colorways and private label custom packaging.',
       stats: [
         { label: 'Drop Sell-Out', val: '48 Hours' },

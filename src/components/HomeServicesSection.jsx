@@ -66,7 +66,7 @@ export default function HomeServicesSection() {
       num: '08',
       title: 'Packaging',
       headline: 'Rigid Drawer Boxes, Embossed Foiling & Barcode Integration',
-      desc: 'Complete your brand presentation with custom FSC-certified drawer boxes, debossed magnetic lids, silk-touch dust bags, moisture-protective silica wrapping, and automated EAN/UPC barcoding ready for global retail distribution.',
+      desc: 'Complete your brand presentation with custom FSC-certified drawer boxes, debossed magnetic lids, silk-touch dust bags, moisture-protective silica wrapping, and automated EAN/UPC barcoding ready for Retail Dispatch.',
       deliverables: ['Custom Branded Rigid Boxes', 'Embossed Cotton Dust Bags', 'Retail EAN/UPC Barcoding', 'Amazon FBA Ready Export Cartons'],
       image: '/assets/images/corporate_gifting.jpg'
     }

@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function ScrollVideoAnimation() {
   const videoRef = useRef(null);
@@ -103,26 +104,62 @@ export default function ScrollVideoAnimation() {
         zIndex: 10,
         pointerEvents: 'none'
       }}>
-        <div style={{ pointerEvents: 'auto', maxWidth: '600px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+        <div style={{ pointerEvents: 'auto', maxWidth: '580px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <h2 style={{ fontSize: 'clamp(36px, 5vw, 64px)', color: '#fff', margin: 0, fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.02em', textShadow: '0 4px 24px rgba(0,0,0,0.6)' }}>
             PREMIUM FOOTWEAR COLLECTION
           </h2>
-          <a href="#products" style={{
-            display: 'inline-flex',
-            marginTop: '28px',
-            padding: '14px 32px',
-            backgroundColor: '#fff',
-            color: '#000',
-            textDecoration: 'none',
-            fontWeight: 600,
-            fontSize: '0.9rem',
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase',
-            borderRadius: '99px',
-            boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+          <p style={{
+            marginTop: '18px',
+            marginBottom: 0,
+            fontSize: 'clamp(0.95rem, 1.3vw, 1.12rem)',
+            color: 'rgba(245, 243, 239, 0.9)',
+            lineHeight: 1.65,
+            maxWidth: '500px',
+            fontWeight: 400,
+            textShadow: '0 2px 14px rgba(0,0,0,0.75)'
           }}>
-            Explore Collection
-          </a>
+            Every silhouette can be manufactured with <strong style={{ color: '#E8C97A', fontWeight: 600 }}>your own custom logo</strong> — personalize satin tongue tags, heel emblems, side prints, and private-label packaging to match your brand.
+          </p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginTop: '28px' }}>
+            <Link to="/products" style={{
+              display: 'inline-flex',
+              padding: '14px 30px',
+              backgroundColor: '#fff',
+              color: '#000',
+              textDecoration: 'none',
+              fontWeight: 600,
+              fontSize: '0.86rem',
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              borderRadius: '99px',
+              boxShadow: '0 4px 15px rgba(0,0,0,0.25)'
+            }}>
+              Explore Collection
+            </Link>
+            <a
+              href="#about-ks"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('about-ks')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              style={{
+                display: 'inline-flex',
+                padding: '14px 28px',
+                background: 'linear-gradient(135deg, #C9A84C 0%, #E8C97A 100%)',
+                color: '#111',
+                textDecoration: 'none',
+                fontWeight: 700,
+                fontSize: '0.86rem',
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                borderRadius: '99px',
+                boxShadow: '0 6px 20px rgba(201,168,76,0.32)',
+                cursor: 'pointer'
+              }}
+            >
+              Customize Your Logo
+            </a>
+          </div>
         </div>
       </div>
     </div>

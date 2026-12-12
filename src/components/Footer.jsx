@@ -28,8 +28,8 @@ export default function Footer() {
             <Link to="/" style={{ display: 'inline-block', marginBottom: '24px', textDecoration: 'none' }} aria-label="KS Shoes">
               <img 
                 src="/assets/images/logo.png" 
-                alt="KS Shoes" 
-                style={{ height: '60px', width: 'auto', objectFit: 'contain', borderRadius: '4px', boxShadow: '0 4px 15px rgba(0,0,0,0.05)' }}
+                alt="KS Enterprise" 
+                style={{ height: '104px', width: 'auto', objectFit: 'contain', borderRadius: '10px', border: '1px solid rgba(201, 168, 76, 0.35)', boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}
               />
             </Link>
             <p style={{ fontSize: '0.9rem', color: '#555555', lineHeight: 1.8, marginBottom: '28px' }}>

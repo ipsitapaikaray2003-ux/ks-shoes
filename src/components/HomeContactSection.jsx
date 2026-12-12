@@ -222,7 +222,7 @@ export default function HomeContactSection({ onShowToast }) {
               <div style={gridRowStyle} className="form-grid-row">
                 <div>
                   <label style={labelStyle}>Upper Material Preferences</label>
-                  <input type="text" name="material" value={formData.material} onChange={handleChange} placeholder="e.g. Full Grain Leather / Synthetic Mesh" style={inputStyle} />
+                  <input type="text" name="material" value={formData.material} onChange={handleChange} placeholder="e.g. Synthetic Mesh / Engineered Knit / Microfiber" style={inputStyle} />
                 </div>
                 <div>
                   <label style={labelStyle}>Existing Tech Pack? (Yes / No)</label>

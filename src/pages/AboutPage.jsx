@@ -1,7 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ShoeAppliedLogo } from '../components/ShoeBrandStudioOverlay';
 
 export default function AboutPage() {
+  const [customBrand, setCustomBrand] = useState('YOUR BRAND');
+  const [zone, setZone] = useState('side');
+
+  const zones = {
+    side: { x: '44%', y: '58%', rotate: -3, label: 'Side Quarter' },
+    heel: { x: '79.5%', y: '64%', rotate: -7, label: 'Heel Counter' },
+    tongue: { x: '53.5%', y: '36%', rotate: -14, label: 'Tongue Tag' }
+  };
+  const activeZone = zones[zone];
   return (
     <div style={{ background: '#050505', color: '#ffffff', minHeight: '100vh', fontFamily: '"Inter", sans-serif', overflowX: 'hidden' }}>
       
@@ -72,14 +82,70 @@ export default function AboutPage() {
               padding: '24px', 
               boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              gap: '14px'
             }}>
-              <img 
-                src="/assets/images/product_1.jpg" 
-                alt="KS Enterprises Athletic Footwear Production" 
-                style={{ width: '100%', maxHeight: '420px', objectFit: 'contain' }} 
-              />
+              <div style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>
+                <img 
+                  src="/assets/images/product_1.jpg" 
+                  alt="KS Enterprises Custom Branded Footwear Production" 
+                  style={{ width: '100%', maxHeight: '400px', objectFit: 'contain', display: 'block' }} 
+                />
+                <ShoeAppliedLogo
+                  x={activeZone.x}
+                  y={activeZone.y}
+                  rotate={activeZone.rotate}
+                  scale={1.04}
+                  preset="custom"
+                  customText={customBrand}
+                  finish="woven-patch"
+                  showTargetZone={false}
+                />
+              </div>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#555', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Customize Logo of Your Own Branding:
+                </span>
+                <input
+                  type="text"
+                  maxLength={14}
+                  value={customBrand}
+                  onChange={(e) => setCustomBrand(e.target.value)}
+                  placeholder="Your brand name..."
+                  style={{
+                    padding: '5px 10px',
+                    borderRadius: '16px',
+                    border: '1px solid #C9A84C',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    color: '#121212',
+                    background: '#FAF9F6',
+                    width: '130px',
+                    outline: 'none'
+                  }}
+                />
+                {Object.entries(zones).map(([key, val]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setZone(key)}
+                    style={{
+                      padding: '5px 11px',
+                      borderRadius: '20px',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      border: zone === key ? '1px solid #C9A84C' : '1px solid #DDD',
+                      background: zone === key ? '#121212' : '#F5F4F0',
+                      color: zone === key ? '#E8C97A' : '#333'
+                    }}
+                  >
+                    {val.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -110,7 +176,7 @@ export default function AboutPage() {
             {[
               { name: 'Himanshu Tyagi', role: 'Founder' },
               { name: 'Nishant Kumar', role: 'Development Head' },
-              { name: 'Neha Upadhayay', role: 'Merchandising & Sourcing' },
+              { name: 'Vipin Saini', role: 'Merchandise & Sourcing' },
               { name: 'Sarad Gurung', role: 'Production Manager' }
             ].map((member, idx) => (
               <motion.div 

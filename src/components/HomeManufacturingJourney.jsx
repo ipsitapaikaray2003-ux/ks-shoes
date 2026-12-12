@@ -10,14 +10,14 @@ export default function HomeManufacturingJourney() {
       subtitle: '3D CAD Tooling & Anatomical Last Engineering',
       desc: 'Our design studio translates your brand sketches or tech packs into millimeter-precise 3D CAD files. We engineer custom anatomical lasts tailored to regional ergonomic fit curves (UK, US, EU, Asian markets) to guarantee supreme biomechanical comfort.',
       specs: 'ShoeMaster 3D CAD • Anatomical Wood & HDPE Lasts • Digital Grading',
-      image: '/assets/images/craft_leather_cut.jpg'
+      image: '/assets/images/synthetic_material_cutting.jpg'
     },
     {
       num: '02',
       title: 'MATERIALS',
-      subtitle: 'LWG Certified Leathers & Engineered Jacquard Knits',
-      desc: 'We curate certified raw materials through an ethical, traceable supply chain. From Gold-rated Italian calfskins and velvety suedes to recycled ocean-plastic yarn knits, breathable technical meshes, and custom-blended dual-density EVA compounds.',
-      specs: 'LWG Gold Tannery Partnerships • OEKO-TEX Recycled Knits • REACH Compliant',
+      subtitle: 'Engineered Synthetic Materials & Jacquard Knits',
+      desc: 'We curate certified Synthetic Materials through an ethical, traceable supply chain — from recycled yarn flyknits and breathable technical meshes to durable microfibers and custom-blended dual-density EVA compounds.',
+      specs: 'Synthetic Microfibers • OEKO-TEX Recycled Knits • REACH Compliant',
       image: '/assets/images/craft_stitching.jpg'
     },
     {
@@ -32,7 +32,7 @@ export default function HomeManufacturingJourney() {
       num: '04',
       title: 'PRODUCTION',
       subtitle: 'Computerized Swiss Cutting & Conveyor Assembly Lines',
-      desc: 'Our 65,000 sq. ft. campus combines automated Swiss CNC laser cutters, programmable pattern sewing units, and Italian lasting conveyors. With 10,000+ pairs daily throughput, we handle both low 200-pair pilot runs and 100k+ pair bulk scales.',
+      desc: 'Our 1,500 sq. ft. facility combines automated Swiss CNC laser cutters, programmable pattern sewing units, and precision lasting lines to handle both custom pilot runs and bulk orders.',
       specs: 'Swiss CNC Cutters • Italian Lasting Line • 10,000 Pairs Daily Capacity',
       image: '/assets/images/hightech_factory_bright.jpg'
     },

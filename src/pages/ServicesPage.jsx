@@ -23,7 +23,7 @@ const services = [
   {
     title: 'Sole & Upper Development',
     subtitle: 'The Perfect Fusion',
-    desc: 'We fuse premium graded leathers, engineered meshes, and custom-tooled outsoles. Advanced thermal bonding techniques and proprietary metallic molds ensure a flawless marriage between the upper and the sole.',
+    desc: 'We fuse high-performance Synthetic Materials, engineered breathable meshes, and custom-tooled outsoles. Advanced thermal bonding techniques and proprietary metallic molds ensure a flawless marriage between the upper and the sole.',
     points: ['Custom Tooling & Molds', 'Advanced Thermal Bonding', 'Premium Upper Composites'],
     image: '/assets/images/services/service_sole_upper_1790437796333.jpg',
     num: '03'
@@ -31,7 +31,7 @@ const services = [
   {
     title: 'Bulk Production',
     subtitle: 'Uncompromised Scalability',
-    desc: 'Operating a 65,000 sq. ft. campus, we scale production without compromising on detail. Synchronized conveyor assembly lines and automated hydraulic pressing output thousands of pristine pairs daily.',
+    desc: 'Operating a 1,500 sq. ft. facility, we scale production without compromising on detail. Synchronized assembly operations and automated pressing deliver consistent quality daily.',
     points: ['Synchronized Assembly Lines', 'Automated Hydraulic Pressing', 'High-Speed Mass Scaling'],
     image: '/assets/images/services/service_bulk_production_1790437810804.jpg',
     num: '04'
@@ -39,16 +39,16 @@ const services = [
   {
     title: 'Quality Inspection & Testing',
     subtitle: 'Zero-Defect Protocol',
-    desc: 'Rigorous testing protocols ensure lasting durability. Every batch undergoes continuous flex endurance tests, bond peel dynamometry, and strict AQL 1.0 visual audits before it ever leaves our facility.',
-    points: ['Flex Endurance Mechanical Testing', 'Bond Peel Dynamometry', 'AQL 1.0 Visual Audits'],
+    desc: 'Rigorous testing protocols ensure lasting durability. Every batch undergoes continuous flex endurance tests, abrasion tests, bond peel dynamometry, and strict AQL 1.0 visual audits before it ever leaves our facility.',
+    points: ['Flex Endurance Mechanical Testing', 'Abrasion Test (Upper & Outsole)', 'Bond Peel Dynamometry', 'AQL 1.0 Visual Audits'],
     image: '/assets/images/services/service_quality_testing_1790437826744.jpg',
     num: '05'
   },
   {
     title: 'Packaging & Dispatch',
     subtitle: 'The Final Luxury Touchpoint',
-    desc: 'Unboxing is your customer’s first physical touchpoint. We provide custom rigid magnetic boxes, metallic foil stamping, and seamless retail barcoding before dispatching your organized master cartons globally.',
-    points: ['Luxury Rigid Magnetic Boxes', 'Custom Foil & Debossing', 'Global Retail Dispatching'],
+    desc: 'Unboxing is your customer’s first physical touchpoint. We provide custom rigid magnetic boxes, custom foil stamping, and automated scanning & barcoding before dispatching your organized master cartons.',
+    points: ['Luxury Rigid Magnetic Boxes', 'Custom Foil Stamping', 'Scanning & Barcoding', 'Retail Dispatch'],
     image: '/assets/images/services/service_packaging_dispatch_1790437880095.jpg',
     num: '06'
   }

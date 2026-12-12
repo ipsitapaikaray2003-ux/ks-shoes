@@ -6,29 +6,29 @@ export default function BrowseCustomShoes() {
     {
       title: "Men's Sneakers & Sports Shoes",
       badge: "Men's Line",
-      image: "/assets/images/product_11.png",
-      link: "/products?cat=mens",
+      image: "/assets/images/mens_collection.jpg",
+      link: "/category?category=men",
       desc: "Retro Court Sneakers, Lightweight Running Shoes, Minimalist Low-Tops, and High-Performance Sports Trainers for Men."
     },
     {
       title: "Women's Sneakers & Sports Shoes",
       badge: "Women's Line",
-      image: "/assets/images/product_12.png",
-      link: "/products?cat=womens",
+      image: "/assets/images/womens_collection.jpg",
+      link: "/category?category=women",
       desc: "Chic Pastel Cupsoles, Aerodynamic Sports Joggers, Fashion Athleisure Sneakers, and Cushion Trainers for Women."
     },
     {
       title: "Kids' Sneakers & Sports Shoes",
       badge: "Kids & Youth",
-      image: "/assets/images/product_13.png",
-      link: "/products?cat=kids",
+      image: "/assets/images/kids_collection.jpg",
+      link: "/category?category=kids",
       desc: "Ultra-Lightweight Playground Running Shoes, Durable Velcro Straps, Non-Marking Soles, and Youth Trainers."
     },
     {
       title: "Corporate & VIP Gifting",
       badge: "Corporate Suites",
-      image: "/assets/images/product_14.png",
-      link: "/corporate-gifting",
+      image: "/assets/images/mfg_sneaker_packaging_ks_1790248098311.jpg",
+      link: "/category?category=corporate",
       desc: "Custom Debossed Executive Sneakers, Rigid Gold Foil Presentation Boxes, and Milestone Gifting Packages."
     }
   ];

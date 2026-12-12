@@ -15,7 +15,7 @@ const steps = [
   {
     num: '03',
     title: 'Bulk Production & QC',
-    desc: 'Upon approval, we scale into high-volume manufacturing with strict 20-point quality control inspections, final branding, and global shipping.'
+    desc: 'Upon approval, we scale into high-volume manufacturing with strict 20-point quality control inspections, final branding, and timely dispatch.'
   }
 ];
 

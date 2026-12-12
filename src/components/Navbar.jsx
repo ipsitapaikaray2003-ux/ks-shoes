@@ -31,6 +31,11 @@ export default function Navbar() {
     { name: 'Contact', path: '/contact' }
   ];
 
+  const isDarkHero = !scrolled && (
+    location.pathname === '/' ||
+    ['/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p))
+  );
+
   return (
     <>
       <motion.header 
@@ -44,10 +49,10 @@ export default function Navbar() {
           width: '100%',
           zIndex: 1000,
           transition: 'all 0.3s ease',
-          backgroundColor: scrolled ? 'rgba(248, 247, 245, 0.95)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(10px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(0,0,0,0.05)' : '1px solid transparent',
-          padding: scrolled ? '6px 0' : '16px 0',
+          backgroundColor: scrolled ? 'rgba(248, 247, 245, 0.96)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(0,0,0,0.06)' : '1px solid transparent',
+          padding: scrolled ? '8px 0' : '14px 0',
           fontFamily: '"Inter", sans-serif'
         }}
       >
@@ -55,10 +60,11 @@ export default function Navbar() {
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between'
+            justifyContent: 'space-between',
+            gap: '20px'
           }}>
             {/* Logo Container (Left) */}
-            <div style={{ flex: '1 1 0%', display: 'flex', justifyContent: 'flex-start' }}>
+            <div style={{ flex: '0 0 auto', display: 'flex', justifyContent: 'flex-start', alignItems: 'center' }}>
               <Link 
                 to="/" 
                 style={{ display: 'flex', alignItems: 'center', zIndex: 1001 }}
@@ -66,12 +72,14 @@ export default function Navbar() {
               >
                 <img 
                   src="/assets/images/logo_gold_transparent.png" 
-                  alt="KS Shoes" 
+                  alt="KS Enterprise" 
+                  className={`navbar-brand-logo ${scrolled ? 'is-scrolled' : ''}`}
                   style={{
-                    height: scrolled ? '60px' : '100px',
                     width: 'auto',
                     objectFit: 'contain',
-                    filter: (!scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p) || location.pathname === p)) ? 'brightness(0) invert(1)' : 'brightness(0) saturate(100%)',
+                    filter: isDarkHero
+                      ? 'drop-shadow(0 4px 14px rgba(0,0,0,0.45))'
+                      : 'brightness(0) saturate(100%)',
                     transition: 'all 0.3s ease'
                   }}
                 />
@@ -83,11 +91,10 @@ export default function Navbar() {
               display: 'none',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '40px',
+              gap: 'clamp(18px, 2.2vw, 34px)',
               flex: '1 1 auto'
             }} className="desktop-nav">
               {navLinks.map((link) => {
-                const isDarkHero = !scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p) || location.pathname === p);
                 const textColor = isDarkHero ? '#FFF' : '#111';
                 return (
                   <NavLink
@@ -99,12 +106,13 @@ export default function Navbar() {
                       fontWeight: 500,
                       letterSpacing: '0.05em',
                       textDecoration: 'none',
+                      whiteSpace: 'nowrap',
                       color: textColor,
-                      opacity: isActive ? 1 : (isDarkHero ? 0.8 : 0.5),
+                      opacity: isActive ? 1 : (isDarkHero ? 0.8 : 0.55),
                       transition: 'opacity 0.3s ease, color 0.3s ease'
                     })}
                     onMouseOver={(e) => { if (e.currentTarget.style.opacity !== '1') e.currentTarget.style.opacity = 1 }}
-                    onMouseOut={(e) => { if (!window.location.pathname.endsWith(link.path) || (link.path==='/' && window.location.pathname!=='/')) e.currentTarget.style.opacity = (isDarkHero ? 0.8 : 0.5) }}
+                    onMouseOut={(e) => { if (!window.location.pathname.endsWith(link.path) || (link.path==='/' && window.location.pathname!=='/')) e.currentTarget.style.opacity = (isDarkHero ? 0.8 : 0.55) }}
                   >
                     {link.name}
                   </NavLink>
@@ -113,7 +121,7 @@ export default function Navbar() {
             </nav>
 
             {/* CTA & Mobile Toggle (Right) */}
-            <div style={{ flex: '1 1 0%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+            <div style={{ flex: '0 0 auto', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
               <div style={{ display: 'none' }} className="desktop-nav">
                 <Link 
                   to="/contact"
@@ -123,20 +131,19 @@ export default function Navbar() {
                     letterSpacing: '0.1em',
                     fontWeight: 600,
                     textTransform: 'uppercase',
-                    color: (!scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p) || location.pathname === p)) ? '#FFF' : '#111',
+                    whiteSpace: 'nowrap',
+                    color: isDarkHero ? '#FFF' : '#111',
                     backgroundColor: 'transparent',
-                    border: (!scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p) || location.pathname === p)) ? '1px solid rgba(255,255,255,0.5)' : '1px solid #111',
+                    border: isDarkHero ? '1px solid rgba(255,255,255,0.5)' : '1px solid #111',
                     textDecoration: 'none',
                     borderRadius: '2px',
                     transition: 'all 0.3s ease'
                   }}
                   onMouseOver={(e) => {
-                    const isDarkHero = (!scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p) || location.pathname === p));
                     e.currentTarget.style.backgroundColor = isDarkHero ? '#FFF' : '#111';
                     e.currentTarget.style.color = isDarkHero ? '#000' : '#FFF';
                   }}
                   onMouseOut={(e) => {
-                    const isDarkHero = (!scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services'].some(p => location.pathname.startsWith(p) || location.pathname === p));
                     e.currentTarget.style.backgroundColor = 'transparent';
                     e.currentTarget.style.color = isDarkHero ? '#FFF' : '#111';
                   }}
@@ -154,7 +161,7 @@ export default function Navbar() {
                   justifyContent: 'center',
                   background: 'transparent',
                   border: 'none',
-                  color: (!scrolled && ['/', '/about', '/category', '/contact', '/expertise', '/services', '/brands'].some(p => location.pathname.startsWith(p) || location.pathname === p)) ? '#FFF' : '#111',
+                  color: isDarkHero ? '#FFF' : '#111',
                   cursor: 'pointer',
                   zIndex: 1001,
                   transition: 'color 0.3s ease'
@@ -247,9 +254,21 @@ export default function Navbar() {
       </AnimatePresence>
 
       <style>{`
+        .navbar-brand-logo {
+          height: 68px;
+        }
+        .navbar-brand-logo.is-scrolled {
+          height: 52px;
+        }
         @media (min-width: 992px) {
           .desktop-nav { display: flex !important; }
           .mobile-nav-toggle { display: none !important; }
+          .navbar-brand-logo {
+            height: 92px;
+          }
+          .navbar-brand-logo.is-scrolled {
+            height: 66px;
+          }
         }
       `}</style>
     </>

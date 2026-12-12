@@ -1,35 +1,49 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ShoeAppliedLogo } from './ShoeBrandStudioOverlay';
 
-export default function CollectionsSection() {
+export default function CollectionsSection({ brandConfig }) {
+  const [showLiveBrandOnGrid, setShowLiveBrandOnGrid] = useState(true);
+
+  const brandName = brandConfig?.name || 'YOUR BRAND';
+  const brandColor = brandConfig?.color || '#F5D882';
+  const customLogoUrl = brandConfig?.logoUrl || null;
+  const finish = brandConfig?.finish || 'woven-patch';
+  const badgeShape = brandConfig?.badgeShape || 'tag';
+
   const customCategories = [
     { 
       id: 1, 
       title: 'Men Footwear', 
       subtitle: 'Custom', 
-      image: '/assets/images/product_11.png',
+      image: '/assets/images/mens_collection.jpg',
+      logoZone: { x: '38%', y: '51%', rotate: -2 },
       link: '/category?category=men'
     },
     { 
       id: 2, 
       title: 'Women Footwear', 
       subtitle: 'Custom', 
-      image: '/assets/images/product_12.png',
+      image: '/assets/images/womens_collection.jpg',
+      logoZone: { x: '38%', y: '51%', rotate: -2 },
       link: '/category?category=women'
     },
     { 
       id: 3, 
       title: 'Kids Footwear', 
       subtitle: 'Custom', 
-      image: '/assets/images/product_13.png',
+      image: '/assets/images/kids_collection.jpg',
+      logoZone: { x: '39%', y: '52%', rotate: -2 },
       link: '/category?category=kids'
     },
     { 
       id: 4, 
       title: 'Corporate Gifting', 
       subtitle: 'Custom', 
-      image: '/assets/images/product_14.png',
+      image: '/assets/images/mfg_sneaker_packaging_ks_1790248098311.jpg',
+      logoZone: { x: '34%', y: '37%', rotate: -6 },
+      fullBleed: true,
       link: '/category?category=corporate'
     }
   ];
@@ -37,13 +51,45 @@ export default function CollectionsSection() {
   return (
     <section className="section" id="collections" style={{ background: 'var(--black-main)', padding: '100px 5%' }}>
       <div className="container">
-        <div className="section-head" style={{ marginBottom: '60px' }}>
+        <div className="section-head" style={{ marginBottom: '48px', textAlign: 'center' }}>
           <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', textAlign: 'center', marginBottom: '20px', color: 'var(--text-primary)' }}>
-            Browse Custom <span style={{ color: 'var(--accent-gold, #D6B45A)' }}>KS Footwear</span>
+            Browse Custom <span style={{ color: 'var(--accent-gold, #D6B45A)' }}>Brandable Footwear</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
-            Explore our exclusive private-label collections manufactured with premium materials and signature KS branding.
+          <p style={{ textAlign: 'center', color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto 24px auto' }}>
+            Explore our unbranded production-ready collections — manufactured with premium materials and customized with your brand logo, tongue tag, and packaging.
           </p>
+
+          <button
+            type="button"
+            onClick={() => setShowLiveBrandOnGrid(!showLiveBrandOnGrid)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '8px 18px',
+              borderRadius: '30px',
+              background: showLiveBrandOnGrid ? 'rgba(214, 180, 90, 0.14)' : 'rgba(255,255,255,0.06)',
+              border: `1px solid ${showLiveBrandOnGrid ? 'rgba(214, 180, 90, 0.45)' : 'rgba(255,255,255,0.16)'}`,
+              color: showLiveBrandOnGrid ? '#F5D882' : '#AAA',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              cursor: 'pointer'
+            }}
+          >
+            <span style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: showLiveBrandOnGrid ? brandColor : '#666'
+            }} />
+            <span>
+              {showLiveBrandOnGrid
+                ? `Live Previewing "${brandName.toUpperCase()}" Across Categories`
+                : 'Showing Raw Unbranded Bases (Click to Preview Your Brand)'}
+            </span>
+          </button>
         </div>
 
         {/* 4-Column Custom Categories Grid */}
@@ -64,27 +110,72 @@ export default function CollectionsSection() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}
             >
-              {/* Circular Image */}
+              {/* Category Shoe Card */}
               <motion.div 
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.04 }}
                 transition={{ type: "spring", stiffness: 300 }}
                 style={{
+                  position: 'relative',
                   width: '100%',
-                  height: '200px',
+                  height: '210px',
                   borderRadius: '16px',
                   overflow: 'hidden',
                   marginBottom: '24px',
                   boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-                  border: '1px solid rgba(214,180,90,0.2)',
+                  border: '1px solid rgba(214,180,90,0.22)',
                   cursor: 'pointer',
-                  backgroundColor: '#f4f4f4'
+                  background: cat.fullBleed ? '#0D0D10' : '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: cat.fullBleed ? '0' : '12px'
                 }}
               >
-                <img 
-                  src={cat.image} 
-                  alt={cat.title} 
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '20px' }} 
-                />
+                <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: cat.fullBleed ? '100%' : 'auto', height: cat.fullBleed ? '100%' : 'auto', maxWidth: '100%', maxHeight: '100%' }}>
+                  <img 
+                    src={cat.image} 
+                    alt={cat.title} 
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: cat.fullBleed ? '100%' : '185px',
+                      width: cat.fullBleed ? '100%' : 'auto',
+                      height: cat.fullBleed ? '100%' : 'auto',
+                      objectFit: cat.fullBleed ? 'cover' : 'contain',
+                      display: 'block'
+                    }} 
+                  />
+                  {showLiveBrandOnGrid && (
+                    <ShoeAppliedLogo
+                      x={cat.logoZone.x}
+                      y={cat.logoZone.y}
+                      rotate={cat.logoZone.rotate}
+                      scale={0.78}
+                      preset="custom"
+                      customText={brandName}
+                      customLogoUrl={customLogoUrl}
+                      accentColor={brandColor}
+                      finish={finish}
+                      badgeShape={badgeShape}
+                      showTargetZone={false}
+                    />
+                  )}
+                </div>
+                <span style={{
+                  position: 'absolute',
+                  top: '10px',
+                  right: '10px',
+                  background: '#121212',
+                  color: '#E8C97A',
+                  border: '1px solid rgba(214,180,90,0.45)',
+                  fontSize: '0.6rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  padding: '3px 9px',
+                  borderRadius: '20px'
+                }}>
+                  Your Logo Ready
+                </span>
               </motion.div>
 
               {/* Text & Button */}

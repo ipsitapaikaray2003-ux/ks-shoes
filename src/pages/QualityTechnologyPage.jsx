@@ -10,9 +10,9 @@ export default function QualityTechnologyPage() {
       id: 1,
       name: 'Tier 1: Raw Material Validation',
       subtitle: 'Incoming Component Testing',
-      desc: 'No raw material enters the cutting line without passing laboratory screening. We test leather grain tensile, knit tear resistance, and EVA foam rebound densities.',
+      desc: 'No raw material enters the cutting line without passing laboratory screening. We test synthetic fiber tensile strength, knit tear resistance, and EVA foam rebound densities.',
       checks: [
-        'LWG Gold traceability & environmental audit verification',
+        'Traceable synthetic polymer & textile quality verification',
         'Martindale abrasion testing on uppers (up to 40,000 cycles)',
         'Chemical migration & azo dye testing (REACH standard)',
         'Foam durometer and compression set analysis'
@@ -67,7 +67,7 @@ export default function QualityTechnologyPage() {
       name: 'Upper Abrasion Resistance',
       standard: 'BS EN ISO 12947 (Martindale)',
       cycles: '40,000 Rubs',
-      desc: 'Verifies the surface durability of engineered jacquard knits, leather finishes, and suede panels.'
+      desc: 'Verifies the surface durability of engineered jacquard knits, synthetic microfiber uppers, and technical mesh panels.'
     },
     {
       name: 'Bond Peel Adhesion',
@@ -325,8 +325,8 @@ export default function QualityTechnologyPage() {
                 <span style={{ fontSize: '0.76rem', color: 'var(--grey-mid)' }}>Standardized Manufacturing QC</span>
               </div>
               <div style={{ padding: '16px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px' }}>
-                <strong style={{ color: 'var(--gold-light)', display: 'block', fontSize: '0.92rem' }}>LWG Gold</strong>
-                <span style={{ fontSize: '0.76rem', color: 'var(--grey-mid)' }}>Leather Working Group Certified</span>
+                <strong style={{ color: 'var(--gold-light)', display: 'block', fontSize: '0.92rem' }}>Synthetic QC</strong>
+                <span style={{ fontSize: '0.76rem', color: 'var(--grey-mid)' }}>Certified Synthetic Materials Standard</span>
               </div>
               <div style={{ padding: '16px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px' }}>
                 <strong style={{ color: 'var(--gold-light)', display: 'block', fontSize: '0.92rem' }}>In-House Lab</strong>

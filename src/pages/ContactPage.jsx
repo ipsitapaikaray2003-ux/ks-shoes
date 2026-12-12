@@ -1,8 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 
 export default function ContactPage({ onShowToast }) {
+  const { search } = useLocation();
   const formRef = useRef();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -15,8 +17,25 @@ export default function ContactPage({ onShowToast }) {
     volume: '',
     temperature: '',
     material: '',
-    hasDesign: 'No (New Installation)'
+    hasDesign: 'No (New Installation)',
+    message: ''
   });
+
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const brand = params.get('brand');
+    const model = params.get('model');
+    const zone = params.get('zone');
+    const finish = params.get('finish');
+    if (brand || model || zone || finish) {
+      setFormData((prev) => ({
+        ...prev,
+        company: brand && brand !== 'YOUR BRAND' ? brand : prev.company,
+        application: model || prev.application,
+        message: `Custom Branding Studio Spec — Brand: ${brand || 'Custom Brand'}, Silhouette: ${model || 'Standard'}, Area: ${zone === 'all' ? 'Full Brand Kit (Side + Heel + Tongue)' : (zone || 'Side')}, Finish: ${finish || 'Satin Tag'}.`
+      }));
+    }
+  }, [search]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -29,7 +48,7 @@ export default function ContactPage({ onShowToast }) {
     emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formRef.current, 'YOUR_PUBLIC_KEY')
       .then((result) => {
         if(onShowToast) onShowToast('Requirements submitted successfully! Our team will contact you shortly.');
-        setFormData({ name: '', company: '', mobile: '', email: '', industry: 'Men Footwear', application: '', volume: '', temperature: '', material: '', hasDesign: 'No (New Installation)' });
+        setFormData({ name: '', company: '', mobile: '', email: '', industry: 'Men Footwear', application: '', volume: '', temperature: '', material: '', hasDesign: 'No (New Installation)', message: '' });
         setIsSubmitting(false);
       }, (error) => {
         console.error(error.text);
@@ -216,7 +235,7 @@ export default function ContactPage({ onShowToast }) {
               <div style={gridRowStyle}>
                 <div>
                   <label style={labelStyle}>Upper Material Preferences</label>
-                  <input type="text" name="material" value={formData.material} onChange={handleChange} placeholder="e.g. Full Grain Leather / Synthetic Mesh" style={inputStyle} />
+                  <input type="text" name="material" value={formData.material} onChange={handleChange} placeholder="e.g. Synthetic Mesh / Engineered Knit / Microfiber" style={inputStyle} />
                 </div>
                 <div>
                   <label style={labelStyle}>Existing Tech Pack? (Yes / No)</label>

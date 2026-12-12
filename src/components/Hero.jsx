@@ -1,15 +1,26 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 export default function Hero() {
   const containerRef = useRef(null);
+  const [activePhase, setActivePhase] = useState(1);
 
   // Framer Motion scroll tracking
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const nextPhase = latest < 0.3 ? 1 : (latest < 0.65 ? 2 : 3);
+    if (nextPhase !== activePhase) setActivePhase(nextPhase);
+  });
+
+  const scrollToBrandingStudio = (e) => {
+    e.preventDefault();
+    document.getElementById('about-ks')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   // TEXT ANIMATIONS BASED ON SCROLL PROGRESS
   // We must define full ranges [0, ..., 1] to prevent overlapping/extrapolation bugs
@@ -91,78 +102,128 @@ export default function Hero() {
           <motion.div 
             style={{ 
               position: 'absolute',
-              top: '30%',
+              top: '27%',
               left: '2%',
-              maxWidth: '500px',
+              maxWidth: '520px',
               opacity: opacity1,
               y: y1,
-              scale: scale1
+              scale: scale1,
+              pointerEvents: activePhase === 1 ? 'auto' : 'none',
+              zIndex: activePhase === 1 ? 12 : 10
             }}
           >
             <div style={{
               fontSize: '0.8rem',
-              fontWeight: 400,
-              letterSpacing: '0.3em',
+              fontWeight: 500,
+              letterSpacing: '0.28em',
               textTransform: 'uppercase',
-              color: '#DDD',
-              marginBottom: '20px',
+              color: '#E8C97A',
+              marginBottom: '18px',
               display: 'flex',
               alignItems: 'center',
-              gap: '15px'
+              gap: '14px'
             }}>
-              <span style={{ width: '40px', height: '1px', backgroundColor: '#DDD' }}></span>
-              PRECISION ENGINEERED
+              <span style={{ width: '40px', height: '1px', backgroundColor: '#E8C97A' }}></span>
+              CUSTOM LOGO BRANDING STUDIO
             </div>
             
             <h1 style={{
-              fontSize: 'clamp(2.5rem, 4.5vw, 4.5rem)',
+              fontSize: 'clamp(2.4rem, 4.4vw, 4.3rem)',
               fontWeight: 300,
-              lineHeight: 1.1,
+              lineHeight: 1.08,
               letterSpacing: '-0.02em',
               color: '#FFF',
-              margin: '0 0 24px 0'
+              margin: '0 0 22px 0'
             }}>
-              Engineered to<br/>
-              <strong style={{ fontWeight: 700 }}>Move Forward.</strong>
+              Your Brand Logo.<br/>
+              <strong style={{ fontWeight: 700 }}>Crafted on Every Pair.</strong>
             </h1>
             
             <p style={{
               fontSize: '1.05rem',
-              lineHeight: 1.6,
-              color: '#FFF',
+              lineHeight: 1.65,
+              color: '#F5F3EF',
               fontWeight: 400,
-              maxWidth: '85%',
-              textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+              maxWidth: '90%',
+              marginBottom: '28px',
+              textShadow: '0 2px 10px rgba(0,0,0,0.55)'
             }}>
-              Advanced manufacturing, refined materials, and uncompromising attention to detail.
+              Customize shoes with your own brand logo — satin tongue tags, heel crests, side prints &amp; bespoke private-label packaging tailored to your identity.
             </p>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+              <a
+                href="#about-ks"
+                onClick={scrollToBrandingStudio}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '13px 26px',
+                  background: 'linear-gradient(135deg, #C9A84C 0%, #E8C97A 100%)',
+                  color: '#111111',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  borderRadius: '4px',
+                  boxShadow: '0 8px 22px rgba(201, 168, 76, 0.3)',
+                  cursor: 'pointer',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                Customize Your Logo
+              </a>
+              <Link
+                to="/products"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '13px 24px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.35)',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  borderRadius: '4px',
+                  backdropFilter: 'blur(6px)',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                Explore Collection
+              </Link>
+            </div>
           </motion.div>
 
           {/* PHASE 2 TEXT */}
           <motion.div 
             style={{ 
               position: 'absolute',
-              top: '40%',
-              right: '10%',
-              maxWidth: '450px',
+              top: '38%',
+              right: '8%',
+              maxWidth: '470px',
               textAlign: 'right',
               opacity: opacity2,
-              y: y2
+              y: y2,
+              pointerEvents: 'none'
             }}
           >
             <div style={{
               fontSize: '0.8rem',
-              fontWeight: 400,
-              letterSpacing: '0.3em',
+              fontWeight: 500,
+              letterSpacing: '0.28em',
               textTransform: 'uppercase',
-              color: '#DDD',
+              color: '#E8C97A',
               marginBottom: '15px',
               display: 'flex',
               justifyContent: 'flex-end',
               alignItems: 'center',
               gap: '15px'
             }}>
-              INNOVATION <span style={{ width: '40px', height: '1px', backgroundColor: '#DDD' }}></span>
+              BESPOKE BRANDING <span style={{ width: '40px', height: '1px', backgroundColor: '#E8C97A' }}></span>
             </div>
             <h2 style={{
               fontSize: 'clamp(2rem, 3.5vw, 3.5rem)',
@@ -171,8 +232,8 @@ export default function Hero() {
               color: '#FFF',
               margin: '0 0 20px 0'
             }}>
-              Seamless<br/>
-              <strong style={{ fontWeight: 700 }}>Construction</strong>
+              Tailored To<br/>
+              <strong style={{ fontWeight: 700 }}>Your Brand Identity</strong>
             </h2>
             <p style={{
               fontSize: '1.05rem',
@@ -180,10 +241,10 @@ export default function Hero() {
               color: '#FFF',
               fontWeight: 400,
               marginLeft: 'auto',
-              maxWidth: '90%',
+              maxWidth: '92%',
               textShadow: '0 2px 10px rgba(0,0,0,0.5)'
             }}>
-              Every angle meticulously calculated for maximum aerodynamic performance and striking style.
+              Personalize heel monograms, quarter patches, woven tongue labels, insoles, and custom-stamped boxes designed exclusively for your label.
             </p>
           </motion.div>
 
@@ -193,24 +254,26 @@ export default function Hero() {
               position: 'absolute',
               top: '30%',
               left: '2%',
-              maxWidth: '500px',
+              maxWidth: '510px',
               opacity: opacity3,
-              y: y3
+              y: y3,
+              pointerEvents: activePhase === 3 ? 'auto' : 'none',
+              zIndex: activePhase === 3 ? 12 : 10
             }}
           >
             <div style={{
               fontSize: '0.8rem',
-              fontWeight: 400,
-              letterSpacing: '0.3em',
+              fontWeight: 500,
+              letterSpacing: '0.28em',
               textTransform: 'uppercase',
-              color: '#DDD',
+              color: '#E8C97A',
               marginBottom: '20px',
               display: 'flex',
               alignItems: 'center',
               gap: '15px'
             }}>
-              <span style={{ width: '40px', height: '1px', backgroundColor: '#DDD' }}></span>
-              THE FUTURE
+              <span style={{ width: '40px', height: '1px', backgroundColor: '#E8C97A' }}></span>
+              PRIVATE-LABEL EXCELLENCE
             </div>
             <h2 style={{
               fontSize: 'clamp(2.5rem, 4vw, 4rem)',
@@ -219,29 +282,46 @@ export default function Hero() {
               color: '#FFF',
               margin: '0 0 24px 0'
             }}>
-              Uncompromising<br/>
-              <strong style={{ fontWeight: 700 }}>Quality</strong>
+              Launch Shoes With<br/>
+              <strong style={{ fontWeight: 700 }}>Your Own Logo</strong>
             </h2>
             <p style={{
               fontSize: '1.05rem',
               lineHeight: 1.6,
               color: '#FFF',
-              marginBottom: '40px',
+              marginBottom: '36px',
               fontWeight: 400,
-              maxWidth: '85%',
+              maxWidth: '88%',
               textShadow: '0 2px 10px rgba(0,0,0,0.5)'
             }}>
-              Built for the modern visionary who demands excellence in every step.
+              Built for ambitious brands ready to customize every detail and scale with uncompromising OEM craftsmanship.
             </p>
             
             <div style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '24px'
+              gap: '16px',
+              flexWrap: 'wrap'
             }}>
+              <a href="#about-ks" onClick={scrollToBrandingStudio} style={{
+                display: 'inline-flex',
+                padding: '15px 30px',
+                background: 'linear-gradient(135deg, #C9A84C 0%, #E8C97A 100%)',
+                color: '#111',
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                transition: 'all 0.3s ease'
+              }}>
+                CUSTOMIZE YOUR BRAND
+              </a>
               <Link to="/products" style={{
                 display: 'inline-flex',
-                padding: '16px 36px',
+                padding: '15px 30px',
                 backgroundColor: '#FFF',
                 color: '#111',
                 fontSize: '0.85rem',
@@ -249,7 +329,7 @@ export default function Hero() {
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 textDecoration: 'none',
-                borderRadius: '4px', // softer edge
+                borderRadius: '4px',
                 transition: 'all 0.3s ease'
               }}
               onMouseOver={(e) => {

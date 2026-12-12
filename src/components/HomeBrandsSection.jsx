@@ -1,150 +1,231 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 const brandsData = [
   {
     name: 'WROGN',
-    logoFont: '"Inter", sans-serif',
-    logoWeight: 900,
-    logoTracking: '-0.05em',
-    slogan: 'TRENDY | YOUTHFUL | URBAN',
-    target: '16-35 YEARS',
-    category: 'CASUAL & SPORTS',
-    gender: 'MEN/WOMEN',
-    image: '/assets/images/brands/wrogn_shoe.png',
     color: '#FF3366',
-    border: 'rgba(255,51,102,0.3)'
+    border: 'rgba(255, 51, 102, 0.28)',
+    glow: 'rgba(255, 51, 102, 0.12)',
+    fontFamily: '"Inter", sans-serif',
+    fontWeight: 900,
+    fontStyle: 'italic',
+    letterSpacing: '-0.02em',
+    logo: (
+      <svg width="56" height="40" viewBox="0 0 56 40" fill="none" aria-hidden="true">
+        <path
+          d="M5 7L15 33L24 14L33 33L43 7"
+          stroke="#FFFFFF"
+          strokeWidth="5"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+        />
+        <path d="M46 7L51 15" stroke="#FF3366" strokeWidth="4.5" strokeLinecap="round" />
+      </svg>
+    )
   },
   {
     name: "KHADIM'S",
-    logoFont: '"Playfair Display", serif',
-    logoWeight: 700,
-    logoTracking: '0.05em',
-    slogan: 'TRUSTED | COMFORTABLE | EVERYDAY',
-    target: 'ALL AGE GROUPS',
-    category: 'FORMAL, CASUAL & COMFORT',
-    gender: 'MEN/WOMEN/KIDS',
-    image: '/assets/images/brands/khadims_shoe_new.png',
     color: '#C9A84C',
-    border: 'rgba(201,168,76,0.3)'
+    border: 'rgba(201, 168, 76, 0.34)',
+    glow: 'rgba(201, 168, 76, 0.12)',
+    fontFamily: '"Playfair Display", serif',
+    fontWeight: 800,
+    fontStyle: 'normal',
+    letterSpacing: '0.06em',
+    logo: (
+      <svg width="56" height="42" viewBox="0 0 56 42" fill="none" aria-hidden="true">
+        <path
+          d="M10 28L14 13L22 21L28 9L34 21L42 13L46 28H10Z"
+          stroke="#C9A84C"
+          strokeWidth="2.8"
+          strokeLinejoin="round"
+          fill="#C9A84C"
+          fillOpacity="0.18"
+        />
+        <rect x="11" y="32" width="34" height="3.2" rx="1.6" fill="#C9A84C" />
+      </svg>
+    )
   },
   {
     name: 'LAKHANI SHOES',
-    logoFont: '"Montserrat", sans-serif',
-    logoWeight: 800,
-    logoTracking: '0.1em',
-    slogan: 'DURABLE | CLASSIC | RELIABLE',
-    target: 'ALL AGE GROUPS',
-    category: 'FORMAL & CASUAL',
-    gender: 'MEN/WOMEN/KIDS',
-    image: '/assets/images/brands/lakhani_shoe.png',
-    color: '#3498db',
-    border: 'rgba(52,152,219,0.3)'
+    color: '#3498DB',
+    border: 'rgba(52, 152, 219, 0.28)',
+    glow: 'rgba(52, 152, 219, 0.12)',
+    fontFamily: '"Montserrat", sans-serif',
+    fontWeight: 900,
+    fontStyle: 'normal',
+    letterSpacing: '0.08em',
+    logo: (
+      <svg width="58" height="42" viewBox="0 0 58 42" fill="none" aria-hidden="true">
+        <path d="M8 31L22 9H32L18 31H8Z" fill="#3498DB" />
+        <path d="M24 31L35 14H44L33 31H24Z" fill="#3498DB" fillOpacity="0.72" />
+        <path d="M38 31L46 19H53L45 31H38Z" fill="#3498DB" fillOpacity="0.45" />
+      </svg>
+    )
   }
 ];
 
 export default function HomeBrandsSection() {
   return (
-    <section style={{ padding: '120px 5%', background: '#050505', color: '#fff', fontFamily: '"Inter", sans-serif' }}>
-      
+    <section style={{ padding: '110px 5%', background: '#050505', color: '#fff', fontFamily: '"Inter", sans-serif' }}>
       {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-        <motion.div 
+      <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
         >
-          <span style={{ color: 'var(--gold-primary)', letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.85rem', fontWeight: 700, display: 'block', marginBottom: '20px' }}>
+          <span
+            style={{
+              color: 'var(--gold-primary)',
+              letterSpacing: '0.3em',
+              textTransform: 'uppercase',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              display: 'block',
+              marginBottom: '18px'
+            }}
+          >
             Manufacturing Portfolio
           </span>
-          <h2 style={{ color: '#fff', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, margin: '0 0 20px 0', letterSpacing: '-0.02em' }}>
+          <h2
+            style={{
+              color: '#fff',
+              fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
+              fontWeight: 800,
+              margin: '0 0 18px 0',
+              letterSpacing: '-0.02em'
+            }}
+          >
             Brands Under Our Umbrella
           </h2>
-          <p style={{ color: '#888', maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem', lineHeight: 1.6 }}>
-            We partner with India's leading footwear labels to deliver uncompromising quality, scale, and precision engineering across all major categories.
+          <p style={{ color: '#999', maxWidth: '580px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
+            Trusted footwear labels partnering with us for precision manufacturing and private-label production.
           </p>
         </motion.div>
       </div>
 
-      {/* Grid Showcase */}
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-          gap: '40px',
-          alignItems: 'stretch'
-        }}>
+      {/* Clean Logo & Brand Name Grid */}
+      <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: '32px',
+            alignItems: 'stretch'
+          }}
+        >
           {brandsData.map((brand, idx) => (
-            <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 40 }}
+            <motion.div
+              key={brand.name}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
               style={{
-                background: 'linear-gradient(180deg, #111 0%, #0a0a0a 100%)',
-                borderRadius: '24px',
+                position: 'relative',
+                background: 'linear-gradient(155deg, #131316 0%, #09090B 100%)',
+                borderRadius: '20px',
                 border: `1px solid ${brand.border}`,
-                overflow: 'hidden',
+                padding: '48px 28px',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 20px 40px rgba(0,0,0,0.5)'
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                boxShadow: `0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05)`,
+                overflow: 'hidden'
               }}
             >
-              {/* Product Image Area */}
-              <div style={{ width: '100%', height: '280px', overflow: 'hidden', borderBottom: '1px solid rgba(255,255,255,0.05)', background: '#FAFAFA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <img 
-                  src={brand.image} 
-                  alt={brand.name} 
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'multiply' }} 
-                />
+              {/* Subtle Ambient Glow */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '-40px',
+                  width: '180px',
+                  height: '180px',
+                  borderRadius: '50%',
+                  background: `radial-gradient(circle, ${brand.glow} 0%, transparent 70%)`,
+                  pointerEvents: 'none'
+                }}
+              />
+
+              {/* Brand Logo Emblem */}
+              <div
+                style={{
+                  position: 'relative',
+                  width: '88px',
+                  height: '72px',
+                  borderRadius: '16px',
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: `1px solid ${brand.border}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '24px'
+                }}
+              >
+                {brand.logo}
               </div>
 
-              {/* Content Area */}
-              <div style={{ padding: '30px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                
-                {/* Logo typography */}
-                <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-                  <h3 style={{ 
-                    fontFamily: brand.logoFont, 
-                    fontWeight: brand.logoWeight, 
-                    letterSpacing: brand.logoTracking,
-                    fontSize: '2.2rem',
-                    margin: '0',
-                    color: '#ffffff'
-                  }}>
-                    {brand.name}
-                  </h3>
-                  <div style={{ height: '2px', width: '40px', background: brand.color, margin: '12px auto 0' }}></div>
-                </div>
+              {/* Brand Name */}
+              <h3
+                style={{
+                  fontFamily: brand.fontFamily,
+                  fontWeight: brand.fontWeight,
+                  fontStyle: brand.fontStyle,
+                  letterSpacing: brand.letterSpacing,
+                  fontSize: 'clamp(1.65rem, 2.5vw, 2.15rem)',
+                  color: '#FFFFFF',
+                  margin: 0,
+                  lineHeight: 1.15
+                }}
+              >
+                {brand.name}
+              </h3>
 
-                <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-                  <p style={{ color: '#ccc', fontSize: '0.85rem', letterSpacing: '0.15em', fontWeight: 600 }}>
-                    {brand.slogan}
-                  </p>
-                </div>
-
-                <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <span style={{ color: '#777', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>Target</span>
-                    <strong style={{ color: '#fff', fontSize: '0.8rem', letterSpacing: '0.05em' }}>{brand.target}</strong>
-                  </div>
-                  
-                  <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <span style={{ color: '#777', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>Category</span>
-                    <strong style={{ color: '#fff', fontSize: '0.8rem', letterSpacing: '0.05em', textAlign: 'right', maxWidth: '180px' }}>{brand.category}</strong>
-                  </div>
-
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#777', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>Gender</span>
-                    <strong style={{ color: brand.color, fontSize: '0.8rem', letterSpacing: '0.05em' }}>{brand.gender}</strong>
-                  </div>
-                </div>
-
-              </div>
+              {/* Accent Underline */}
+              <div
+                style={{
+                  width: '44px',
+                  height: '2.5px',
+                  borderRadius: '2px',
+                  background: brand.color,
+                  marginTop: '16px'
+                }}
+              />
             </motion.div>
           ))}
+        </div>
+
+        {/* Clean CTA Link */}
+        <div style={{ textAlign: 'center', marginTop: '48px' }}>
+          <Link
+            to="/contact"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '13px 28px',
+              borderRadius: '8px',
+              background: 'linear-gradient(135deg, #C9A84C 0%, #E8C97A 100%)',
+              color: '#111111',
+              fontSize: '0.8rem',
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+              boxShadow: '0 8px 24px rgba(201, 168, 76, 0.22)'
+            }}
+          >
+            <span>Add Your Brand Under Our Umbrella</span>
+            <ArrowRight size={15} />
+          </Link>
         </div>
       </div>
     </section>

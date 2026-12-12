@@ -20,7 +20,7 @@ export default function WhoWeWorkWith() {
       icon: <Store size={22} />,
       title: 'Retail Chains & Distributors',
       tag: 'High Capacity • Scalable',
-      desc: 'Our 65,000 sq. ft. campus outputs up to 10,000 pairs daily, delivering consistent sizing runs, Barcoded packaging, and scheduled national replenishment.'
+      desc: 'Our 1,500 sq. ft. facility delivers consistent sizing runs, barcoded packaging, and scheduled replenishment for retail partners.',
     },
     {
       icon: <ShieldCheck size={22} />,

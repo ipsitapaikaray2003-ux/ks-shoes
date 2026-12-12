@@ -11,11 +11,22 @@ import HomeContactSection from '../components/HomeContactSection';
 
 export default function HomePage({ onOpenModal, onShowToast }) {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [brandConfig, setBrandConfig] = useState({
+    name: 'YOUR BRAND',
+    color: '#F5D882',
+    logoUrl: null,
+    finish: 'woven-patch',
+    badgeShape: 'tag'
+  });
 
   return (
     <div style={{ background: '#F8F7F5', color: '#111', minHeight: '100vh' }}>
       <Hero />
-      <HomeAboutSection />
+      <HomeAboutSection
+        brandConfig={brandConfig}
+        onBrandConfigChange={setBrandConfig}
+        onShowToast={onShowToast}
+      />
       <ScrollVideoAnimation />
       <WhyKSSection />
       
@@ -25,6 +36,7 @@ export default function HomePage({ onOpenModal, onShowToast }) {
         onCategoryChange={setActiveCategory}
         onOpenModal={onOpenModal}
         onSelectProductForRfq={(product) => onShowToast(`Selected ${product.name} for RFQ`)}
+        brandConfig={brandConfig}
       />
 
       <ProcessTimelineSection />
